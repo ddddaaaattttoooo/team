@@ -1,7 +1,7 @@
 #!/bin/sh
 # Installs the team skill for Codex, opencode and other tools that read ~/.agents/skills (Linux, macOS)
 set -eu
-U=https://raw.githubusercontent.com/ddddaaaattttoooo/tagteam/main
+U=https://raw.githubusercontent.com/ddddaaaattttoooo/team/main
 D=$HOME/.agents/skills/team
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
 curl -fsSL "$U/skills/team/SKILL.md" -o "$T/SKILL.md"

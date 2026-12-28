@@ -10,7 +10,7 @@ You are the lead: split the job, send parts to the helpers, do your own part, th
 RUN = `${CLAUDE_PLUGIN_ROOT}/scripts/run-helper`
 
 ## 1. Split
-- Helpers: `codex`, `opencode`, `claude`, plus names in `~/.config/tagteam/helpers`. Use the installed ones (`command -v`), never the AI you are yourself. None: say so and stop.
+- Helpers: `codex`, `opencode`, `claude`, plus names in `~/.config/team/helpers`. Use the installed ones (`command -v`), never the AI you are yourself. None: say so and stop.
 - At most 3 parts, and no two parts touch the same files. If the job can't be split that way, do it alone and say so.
 - Show the split in 3 short lines. Ask first if a helper would need more than 2 runs: runs use up the user's limits.
 
@@ -34,4 +34,4 @@ When a helper finishes, read `TAG-NAME.final` (and the end of the log if it fail
 ## Rules
 - No re-runs without telling the user.
 - Helpers never commit or push.
-- Never set `TAGTEAM_FULL_ACCESS=1` yourself; only the user may choose it.
+- Never set `TEAM_FULL_ACCESS=1` yourself; only the user may choose it.

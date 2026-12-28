@@ -1,7 +1,7 @@
 #!/bin/sh
 # run-helper NAME DIR TAG TASKFILE
-# Runs one helper without a window: codex, opencode, claude, or one from ~/.config/tagteam/helpers.
-# Logs: ~/.claude/team-logs/TAG-NAME.log and .final. TAGTEAM_FULL_ACCESS=1 removes the safety limits (see README).
+# Runs one helper without a window: codex, opencode, claude, or one from ~/.config/team/helpers.
+# Logs: ~/.claude/team-logs/TAG-NAME.log and .final. TEAM_FULL_ACCESS=1 removes the safety limits (see README).
 set -eu
 [ $# -eq 4 ] || { echo 'usage: run-helper NAME DIR TAG TASKFILE' >&2; exit 2; }
 who=$1 tag=$3
@@ -13,7 +13,7 @@ task=$(cat "$4")  # a file, so nothing in the task is ever read by the shell
 dir=$(cd "$2" && pwd)
 logs=$HOME/.claude/team-logs; mkdir -p "$logs"
 log=$logs/$tag-$who.log final=$logs/$tag-$who.final
-full=${TAGTEAM_FULL_ACCESS:-0} code=0
+full=${TEAM_FULL_ACCESS:-0} code=0
 
 prompt="RULES: Work only inside $dir. No git commit, push or branch changes.
 Nobody can answer questions, so don't ask any. If something the task assumes is missing, add the smallest version
@@ -56,14 +56,14 @@ claude)
 	if [ "$full" = 1 ]; then set -- --dangerously-skip-permissions; else set -- --permission-mode acceptEdits; fi  # edits in DIR, no shell
 	claude -p "$@" "$prompt" || code=$? ;;
 *)
-	line=$(grep "^$who *|" "${XDG_CONFIG_HOME:-$HOME/.config}/tagteam/helpers" 2>/dev/null | head -n 1) || true
+	line=$(grep "^$who *|" "${XDG_CONFIG_HOME:-$HOME/.config}/team/helpers" 2>/dev/null | head -n 1) || true
 	[ -n "$line" ] || { echo "unknown helper: $who" >&3; exit 2; }
 	own=$(printf '%s' "$line" | cut -d'|' -f2 | sed "s#~#$HOME#g") cmd=$(printf '%s' "$line" | cut -d'|' -f3-)
 	set -f; set -- $cmd; set +f
 	need "$1" 2>&3
 	if [ "$full" = 1 ]; then "$@" "$prompt" || code=$?
 	elif can_box; then box "$own" "$@" "$prompt" || code=$?
-	else echo "$who needs bubblewrap (bwrap), or TAGTEAM_FULL_ACCESS=1" >&3; exit 2; fi ;;
+	else echo "$who needs bubblewrap (bwrap), or TEAM_FULL_ACCESS=1" >&3; exit 2; fi ;;
 esac
 [ "$who" = codex ] || tail -n 40 "$log" >"$final"
 exit "$code"

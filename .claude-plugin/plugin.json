@@ -1,10 +1,10 @@
 {
-  "name": "tagteam",
+  "name": "team",
   "version": "1.0.0",
   "description": "One job, three AIs: Claude splits the work with Codex and opencode, does its own part, then checks the result.",
   "author": { "name": "Dato Datukishvili", "url": "https://github.com/ddddaaaattttoooo" },
-  "homepage": "https://github.com/ddddaaaattttoooo/tagteam",
-  "repository": "https://github.com/ddddaaaattttoooo/tagteam",
+  "homepage": "https://github.com/ddddaaaattttoooo/team",
+  "repository": "https://github.com/ddddaaaattttoooo/team",
   "license": "MIT",
   "keywords": ["codex", "opencode", "multi-agent", "parallel", "delegate"]
 }
