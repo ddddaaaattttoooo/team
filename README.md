@@ -44,7 +44,7 @@ Claude, Codex and opencode are tested with real jobs. The other four use the opt
 
 ## Is it safe?
 
-- Helpers can change only your project. On Linux, install `bubblewrap` so they can also run tests; without it, most of them can only edit files.
+- Helpers can change only your project. On Linux, install `bubblewrap` so they can also run tests; without it, most of them can only edit files, and Aider won't run.
 - They can still read your other files and use the internet, and it isn't a VM. Use it in a git repo, so you can undo.
 - Every run counts toward that AI's limits or costs.
 - `TEAM_FULL_ACCESS=1` turns the limits off. Only use it in a VM or container.
