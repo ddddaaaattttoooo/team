@@ -1,9 +1,6 @@
 <h1 align="center">team</h1>
 
-<p align="center">
-One job, three AIs. Claude Code splits the work with Codex and opencode, does its own part,<br>
-then checks what came back. Codex or opencode can lead too.
-</p>
+<p align="center">Give one job to several AIs. The one you talk to splits it, the others help, and it checks the result.</p>
 
 <p align="center">
   <a href="#install"><img src="https://img.shields.io/badge/Install-plugin-2f6f78?style=for-the-badge&logo=github&logoColor=white" alt="Install team"></a>
@@ -19,45 +16,37 @@ then checks what came back. Codex or opencode can lead too.
 /plugin install team@team
 ```
 
-**Codex, opencode and other tools that read `~/.agents/skills`** (Linux, macOS)
+**Codex, opencode and others** (Linux, macOS)
 ```bash
 curl -fsSL https://raw.githubusercontent.com/ddddaaaattttoooo/team/main/install.sh | sh
 ```
 
-Restart the tool. The AI you talk to is the lead, and the others are its helpers, so you need at least one more AI CLI installed and logged in: [Codex](https://github.com/openai/codex), [opencode](https://opencode.ai) or [Claude Code](https://claude.com/claude-code).
+Then restart the tool.
 
 ## Use
 
-In Claude Code:
-```
-/team:team add a dark mode, write tests for the parser, and update the docs
-```
-Anywhere else: `use the team skill to ...`. Codex asks before starting helpers, because they need the network; say yes.
+| | Claude Code | Others |
+|---|---|---|
+| Start a job | `/team:team add dark mode and write tests` | `use the team skill to ...` |
+| Add an AI | `/team:setup` | `use the team-setup skill` |
 
-1. The lead splits the job into up to three parts that don't touch the same files, and shows you the split.
-2. The helpers work in the background while the lead does its own part.
-3. The lead reads their changes, runs the tests, fixes clashes, and tells you how each one did.
+## Which AIs
 
-Follow along with `tail -f ~/.claude/team-logs/*.log`.
+It finds these by itself if they're installed and logged in: **Claude Code, Codex, opencode, Gemini CLI, Qwen Code, GitHub Copilot CLI, Aider**.
 
-## Add another AI
-
-Any AI CLI that takes its task as the last argument can be a helper. Put one line per helper in `~/.config/team/helpers`:
+Using something else? Run setup, and it adds any AI that works from the command line. Or write the line yourself in `~/.config/team/helpers`:
 
 ```
-name | folders it keeps its own data in | command
-gemini | ~/.gemini | gemini --yolo -p
+name | ~/.its-folder | command and options
 ```
 
-These always run inside [bubblewrap](https://github.com/containers/bubblewrap) (Linux), so they can write only in the project and their own folders. The Gemini line is an example I haven't tested.
+Claude, Codex and opencode are tested with real jobs. The other four use the options from their own help or docs, so tell me if one breaks.
 
-## Good to know
+## Is it safe?
 
-- **It uses your own accounts.** Every run counts toward that AI's limits or costs.
-- **Helpers are limited by default.** Codex runs in its own sandbox and can write only in the project folder and temp folders. opencode has no sandbox, so on Linux it runs in [bubblewrap](https://github.com/containers/bubblewrap), where it can write only in the project folder (not its `.git`) and its own data, and can't reach system sockets or your SSH and GPG keys. It limits accidents and most tricks, but it is not a VM: it shares your network, so services listening there can be reached. Without bubblewrap (macOS too) opencode can edit files but gets no shell, and the lead runs its tests. Claude Code as a helper can edit files in the project but gets no shell. Helpers can still read your other files, opencode's shell can use the internet, and MCP tools you have set up keep working.
-- **They are told not to commit or push,** but that is an instruction, not a lock. Work in a git repo so you can undo.
-- **Full access is up to you.** Starting your AI tool with `TEAM_FULL_ACCESS=1` turns off all of these limits. They can then change or delete anything your user can. Use it only in a container or VM.
+- Helpers can change only your project. On Linux, install `bubblewrap` so they can also run tests; without it, most of them can only edit files.
+- They can still read your other files and use the internet, and it isn't a VM. Use it in a git repo, so you can undo.
+- Every run counts toward that AI's limits or costs.
+- `TEAM_FULL_ACCESS=1` turns the limits off. Only use it in a VM or container.
 
-## License
-
-MIT
+MIT license

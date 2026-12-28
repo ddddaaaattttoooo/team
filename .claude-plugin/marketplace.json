@@ -5,8 +5,8 @@
     {
       "name": "team",
       "source": "./",
-      "description": "One job, three AIs: Claude splits the work with Codex and opencode, does its own part, then checks the result.",
-      "version": "1.0.0"
+      "description": "Give one job to several AIs: the one you talk to splits it, the others help, and it checks the result.",
+      "version": "1.1.0"
     }
   ]
 }
