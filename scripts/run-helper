@@ -90,8 +90,9 @@ box() {
 	pid=$!
 	trap stop INT TERM HUP
 	wait "$pid" || code=$?
-	trap 'exit 130' INT TERM HUP
+	trap '' INT TERM HUP
 	check_git
+	trap 'exit 130' INT TERM HUP
 	return "$code"
 }
 
