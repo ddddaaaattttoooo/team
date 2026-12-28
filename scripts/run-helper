@@ -30,16 +30,25 @@ can_box() { command -v bwrap >/dev/null && bwrap --ro-bind / / --dev /dev --proc
 # No system sockets, no SSH or GPG keys, and DIR's git data is read-only, so nothing planted there runs later outside.
 box() {
 	own=$1; shift
-	for g in "$dir/.git" $(git rev-parse --path-format=absolute --git-dir --git-common-dir 2>/dev/null); do
-		case $g in "$dir"/*) [ -e "$g" ] && set -- --ro-bind "$g" "$g" "$@" ;; esac
-	done
+	case $HOME/ in "$dir"/*) echo "refusing to open your whole home folder to a helper: $dir" >&3; exit 2 ;; esac
+	gits=$(find "$dir" -name node_modules -prune -o -name .git -print -prune 2>/dev/null)
+	IFS='
+'
+	for g in $gits; do set -- --ro-bind "$g" "$g" "$@"; done
+	unset IFS
+	for d in "$HOME/.ssh" "$HOME/.gnupg"; do [ -d "$d" ] && set -- --tmpfs "$d" "$@"; done
+	[ -f "$HOME/.Xauthority" ] && set -- --ro-bind /dev/null "$HOME/.Xauthority" "$@"
 	set -- --bind "$dir" "$dir" "$@"
 	for d in $own; do mkdir -p "$d"; set -- --bind "$d" "$d" "$@"; done
-	for d in "$HOME/.ssh" "$HOME/.gnupg"; do [ -d "$d" ] && set -- --tmpfs "$d" "$@"; done
 	dns=$(readlink -f /etc/resolv.conf) || dns=
 	case $dns in /run/*) set -- --ro-bind "$dns" "$dns" "$@" ;; esac
 	for v in DBUS_SESSION_BUS_ADDRESS SSH_AUTH_SOCK XDG_RUNTIME_DIR DOCKER_HOST DISPLAY WAYLAND_DISPLAY XAUTHORITY; do set -- --unsetenv $v "$@"; done
-	bwrap --die-with-parent --new-session --unshare-pid --unshare-ipc --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --tmpfs /run "$@"
+	bwrap --die-with-parent --new-session --unshare-pid --unshare-ipc --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --tmpfs /run "$@" || code=$?
+	# a git folder the helper made itself could hold hooks: set it aside instead of trusting it
+	find "$dir" -name node_modules -prune -o -name .git -print -prune 2>/dev/null | while IFS= read -r g; do
+		printf '%s\n' "$gits" | grep -qxF -- "$g" || { mv "$g" "${g%.git}git-made-by-helper-$tag" && echo "team: set aside $g, made by the helper"; }
+	done
+	return "$code"
 }
 
 cd "$dir"
