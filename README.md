@@ -13,7 +13,9 @@
   <a href="https://discord.gg/gr4uwUyYTG"><img alt="Join the Discord" src="https://img.shields.io/badge/Join-on%20Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" /></a>
 </p>
 
-You give one job to the AI you're talking to. It splits it up, hands parts to the others, does its own part and checks everything at the end.
+> **New:** team has a new logo and a simpler page. The plugin works the same as before.
+
+With team, you give one job to the AI you're talking to. It splits it up, hands parts to the others, does its own part and checks everything at the end.
 
 ## Install
 
@@ -50,7 +52,7 @@ Using something else? Run `/team:setup` (or say "use the team-setup skill") and 
 name | ~/.its-folder | command and options
 ```
 
-I only tested Claude, Codex and opencode with real jobs. The other four should work, but tell me if one breaks.
+I only tested Claude, Codex and opencode with real jobs. The other four should work. If one doesn't, please open an issue.
 
 ## Is it safe?
 
@@ -60,4 +62,6 @@ They can still read your other files and use the internet, and it's not a VM. Us
 
 `TEAM_FULL_ACCESS=1` turns the limits off. Only do that in a VM or container.
 
-MIT license
+## License
+
+[MIT](LICENSE) © Dato Datukishvili (ddddaaaattttoooo)
